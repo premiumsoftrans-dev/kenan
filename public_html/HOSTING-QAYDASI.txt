@@ -1,0 +1,86 @@
+====================================================
+  TədrisPlan — sizinlink.com / public_html quraşdırma
+====================================================
+
+Bu paket XAMPP / cPanel / sizinlink.com kimi
+PHP hostinglər üçün hazırlanıb.
+
+Tələblər:
+- PHP 8.0+
+- PDO SQLite (standart) və ya MySQL
+- public_html yazı icazəsi
+
+
+----------------------------------------
+1. ZIP-i açın
+----------------------------------------
+İçindəki BÜTÜN faylları hostingdəki
+public_html qovluğuna köçürün.
+
+Nəticə belə olmalıdır:
+  public_html/index.php
+  public_html/config.php
+  public_html/assets/...
+  public_html/pages/...
+  public_html/data/
+
+
+----------------------------------------
+2. data qovluğuna yazı icazəsi verin
+----------------------------------------
+cPanel File Manager-də:
+  data qovluğuna sağ klik → Permissions
+  755 və ya 775 edin.
+
+
+----------------------------------------
+3. Saytı açın
+----------------------------------------
+Brauzerdə:
+  https://sizinlink.com
+  və ya
+  https://sizinlink.com/index.php
+
+İlk açılışda verilənlər bazası avtomatik yaradılır.
+
+
+----------------------------------------
+4. Daxil olun
+----------------------------------------
+Sistem admin (demo):
+  E-poçt: admin@tedrisplan.az
+  Şifrə: Admin123!
+
+Və ya "Məktəb qeydiyyatı" ilə öz məktəbinizi yaradın.
+
+
+----------------------------------------
+5. İş axını
+----------------------------------------
+1) Məktəb profilini doldurun
+2) Siniflər əlavə edin
+3) Müəllimlər əlavə edin (fənn kodları ilə)
+4) Lazım olsa tədris planını yoxlayın
+5) Dərs cədvəli → Avtomatik generasiya
+6) Əl ilə köçürmə / kilidləmə
+7) Word və PDF/çap ixracı
+
+
+----------------------------------------
+MySQL istəsəniz
+----------------------------------------
+config.php faylında:
+  'db_driver' => 'mysql',
+və mysql bölməsində host/db/user/pass yazın.
+
+
+----------------------------------------
+Təhlükəsizlik
+----------------------------------------
+- İlk girişdən sonra admin şifrəsini dəyişin
+- config.php birbaşa açıla bilməz (.htaccess)
+- data/ qovluğu qorunur
+
+
+Uğurlar!
+====================================================

@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# data və uploads birbaşa açıla bilməsin
+RewriteRule ^data/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^lib/ - [F,L]
+RewriteRule ^config\.php$ - [F,L]
+
+# PHP faylları birbaşa işləsin
+DirectoryIndex index.php
