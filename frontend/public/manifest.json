@@ -1,0 +1,22 @@
+{
+  "name": "EduAz — Təhsil Dünyası",
+  "short_name": "EduAz",
+  "description": "Azərbaycan dilində təhsil bloqu və CMS platforması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0D9488",
+  "lang": "az",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

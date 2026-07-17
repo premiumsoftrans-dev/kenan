@@ -1,17 +1,52 @@
-# dependencies
-/node_modules
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
 
-# Next.js build output
-/.next
-/out
+# Build
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
 
-# local environment
-.env*
+# Env
+.env
+.env.local
+.env.*.local
 !.env.example
 
-# logs and editor files
-*.log
-.DS_Store
+# Database
+*.db
+*.db-journal
+prisma/dev.db
 
-# TypeScript
-*.tsbuildinfo
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Testing
+coverage/
+
+# PWA
+frontend/public/sw.js
+frontend/public/workbox-*.js
+
+# Misc
+.turbo
+.cache
+tmp/

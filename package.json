@@ -1,30 +1,17 @@
 {
-  "name": "ders-cedveli",
-  "version": "1.0.0",
+  "name": "eduaz-platform",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
-  },
-  "dependencies": {
-    "date-fns": "^4.1.0",
-    "lucide-react": "^1.25.0",
-    "next": "^16.2.10",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "recharts": "^3.1.0",
-    "zod": "^4.0.5"
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "setup": "npm run install:all && npm run db:setup --prefix backend",
+    "dev": "concurrently -n api,web -c teal,orange \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "db:setup": "npm run db:setup --prefix backend",
+    "start": "concurrently -n api,web \"npm run start --prefix backend\" \"npm run start --prefix frontend\""
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.11",
-    "@types/node": "^24.0.14",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "eslint": "^9.31.0",
-    "eslint-config-next": "^16.2.10",
-    "tailwindcss": "^4.1.11",
-    "typescript": "^5.8.3"
+    "concurrently": "^9.1.2"
   }
 }
