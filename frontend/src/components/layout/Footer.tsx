@@ -9,17 +9,14 @@ const footerLinks = {
     { href: "/meqaleler", label: "Məqalələr" },
     { href: "/kurslar", label: "Kurslar" },
     { href: "/kateqoriyalar", label: "Kateqoriyalar" },
+    { href: "/tedbirler", label: "Tədbirlər" },
     { href: "/axtaris", label: "Axtarış" },
   ],
   haqqimizda: [
     { href: "/sehifeler/haqqimizda", label: "Haqqımızda" },
-    { href: "/sehifeler/elave", label: "Əlaqə" },
-    { href: "/sehifeler-mexfilik", label: "Məxfilik" },
-  ].map((x) =>
-    x.href === "/sehifeler-mexfilik"
-      ? { href: "/sehifeler/mexfilik", label: "Məxfilik" }
-      : x
-  ),
+    { href: "/elaqe", label: "Əlaqə" },
+    { href: "/sehifeler/mexfilik", label: "Məxfilik" },
+  ],
   destek: [
     { href: "/giris", label: "Giriş" },
     { href: "/qeydiyyat", label: "Qeydiyyat" },

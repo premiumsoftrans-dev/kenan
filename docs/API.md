@@ -239,6 +239,35 @@ Hər biri standart CRUD (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE`) unless note
 
 ---
 
+## AI köməkçisi — `/api/ai`
+
+Yerli (xarici API açarı tələb etməyən) AI funksiyaları.
+
+### `GET /ai/search?q=riyaziyyat`
+
+**Auth:** yoxdur  
+AI genişləndirməli axtarış — sinonimlər və əlaqəli açar sözlərlə məqalə axtarışı.
+
+### `POST /ai/tags`
+
+**Auth:** məzmun rolları
+
+```json
+{ "title": "Başlık", "content": "<p>Mətn...</p>" }
+```
+
+**Cavab:** `{ "tags": ["Riyaziyyat", "İmtahan", ...] }`
+
+### `POST /ai/seo`
+
+**Auth:** məzmun rolları — SEO başlıq, təsvir, açar sözlər, bal (0–100) və tövsiyələr.
+
+### `POST /ai/assistant`
+
+**Auth:** məzmun rolları — qaralama HTML və kontur təklifi.
+
+---
+
 ## Sağlamlıq
 
 `GET /health` (API prefiksi olmadan) — server statusu.

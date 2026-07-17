@@ -148,7 +148,7 @@ export async function dashboardStats(_req: Request, res: Response, next: NextFun
     const recentArticles = await prisma.article.findMany({
       take: 5,
       orderBy: { createdAt: "desc" },
-      select: { id: true, title: true, status: true, createdAt: true },
+      select: { id: true, title: true, status: true, createdAt: true, viewCount: true },
     });
 
     sendSuccess(res, {

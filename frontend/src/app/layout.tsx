@@ -3,6 +3,7 @@ import { Manrope, Fraunces } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { PwaRegister } from "@/components/layout/PwaRegister";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${manrope.variable} ${fraunces.variable} antialiased pb-20 md:pb-0`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <AuthProvider>
+            <PwaRegister />
             <SiteShell>{children}</SiteShell>
           </AuthProvider>
         </ThemeProvider>

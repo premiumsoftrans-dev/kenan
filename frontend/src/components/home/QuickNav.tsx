@@ -8,8 +8,8 @@ const items = [
   { href: "/meqaleler", label: "Məqalələr", icon: BookOpen, color: "bg-primary/15 text-primary" },
   { href: "/kurslar", label: "Kurslar", icon: GraduationCap, color: "bg-accent/15 text-accent" },
   { href: "/kateqoriyalar", label: "Kateqoriyalar", icon: Layers, color: "bg-emerald-500/15 text-emerald-600" },
+  { href: "/tedbirler", label: "Tədbirlər", icon: Newspaper, color: "bg-rose-500/15 text-rose-600" },
   { href: "/axtaris", label: "Axtarış", icon: Search, color: "bg-sky-500/15 text-sky-600" },
-  { href: "/meqaleler", label: "Xəbərlər", icon: Newspaper, color: "bg-rose-500/15 text-rose-600" },
 ];
 
 export function QuickNav() {

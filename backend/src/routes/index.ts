@@ -10,6 +10,7 @@ import menusRoutes from "./menus.routes";
 import coursesRoutes from "./courses.routes";
 import commentsRoutes from "./comments.routes";
 import cmsRoutes from "./cms.routes";
+import aiRoutes from "./ai.routes";
 
 const router = Router();
 
@@ -23,6 +24,7 @@ router.use("/pages", pagesRoutes);
 router.use("/menus", menusRoutes);
 router.use("/courses", coursesRoutes);
 router.use("/comments", commentsRoutes);
+router.use("/ai", aiRoutes);
 router.use("/", cmsRoutes);
 
 export default router;

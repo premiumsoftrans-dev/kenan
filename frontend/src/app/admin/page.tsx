@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
   const popular =
     stats?.recentArticles?.map((a) => ({
       ad: a.title.length > 28 ? a.title.slice(0, 28) + "…" : a.title,
-      baxis: Math.floor(Math.random() * 800) + 200,
+      baxis: (a as { viewCount?: number }).viewCount ?? 0,
     })) ?? [
       { ad: "Riyaziyyat strategiyaları", baxis: 1240 },
       { ad: "Tarixdə Azərbaycan", baxis: 2100 },

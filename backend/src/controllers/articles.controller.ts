@@ -27,6 +27,8 @@ const articleBodySchema = z.object({
   ogImage: z.string().optional(),
   categoryId: z.string().optional().nullable(),
   tagIds: z.array(z.string()).optional(),
+  tagNames: z.array(z.string()).optional(),
+  readingTime: z.number().optional(),
 });
 
 const articleInclude = {
@@ -40,6 +42,27 @@ function mapArticleTags(tagIds?: string[]) {
   return {
     create: tagIds.map((tagId) => ({ tagId })),
   };
+}
+
+async function resolveTagIds(tagIds?: string[], tagNames?: string[]): Promise<string[] | undefined> {
+  if (tagIds !== undefined && !tagNames?.length) return tagIds;
+  if (!tagNames?.length) return tagIds;
+  const ids = [...(tagIds ?? [])];
+  for (const name of tagNames) {
+    const clean = name.trim();
+    if (!clean) continue;
+    const slug = await uniqueSlug("tag", clean);
+    const existing = await prisma.tag.findFirst({
+      where: { OR: [{ name: clean }, { slug }] },
+    });
+    if (existing) {
+      ids.push(existing.id);
+    } else {
+      const created = await prisma.tag.create({ data: { name: clean, slug } });
+      ids.push(created.id);
+    }
+  }
+  return [...new Set(ids)];
 }
 
 async function syncTags(articleId: string, tagIds?: string[]) {
@@ -163,17 +186,18 @@ export async function createArticle(req: Request, res: Response, next: NextFunct
     const body = articleBodySchema.parse(req.body);
     const slug = body.slug || (await uniqueSlug("article", body.title));
     const rt = readingTime(body.content);
-    const { tagIds, ...rest } = body;
+    const { tagIds, tagNames, readingTime: _rt, ...rest } = body;
+    const resolvedTags = await resolveTagIds(tagIds, tagNames);
 
     const article = await prisma.article.create({
       data: {
         ...rest,
         slug,
         authorId: req.user.id,
-        readingTime: Math.ceil(rt.minutes),
+        readingTime: body.readingTime ?? Math.ceil(rt.minutes),
         publishedAt: body.status === ArticleStatus.PUBLISHED ? new Date() : body.publishedAt ? new Date(body.publishedAt) : undefined,
         scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : undefined,
-        tags: mapArticleTags(tagIds),
+        tags: mapArticleTags(resolvedTags),
       },
       include: articleInclude,
     });
@@ -211,7 +235,8 @@ export async function updateArticle(req: Request, res: Response, next: NextFunct
     const existing = await prisma.article.findUnique({ where: { id } });
     if (!existing) throw new AppError(404, "Məqalə tapılmadı");
 
-    const { tagIds, ...rest } = body;
+    const { tagIds, tagNames, readingTime: bodyRt, ...rest } = body;
+    const resolvedTags = await resolveTagIds(tagIds, tagNames);
     const slug =
       body.title && !body.slug
         ? await uniqueSlug("article", body.title, id)
@@ -219,7 +244,9 @@ export async function updateArticle(req: Request, res: Response, next: NextFunct
 
     const data: Record<string, unknown> = { ...rest, slug };
     if (body.content) {
-      data.readingTime = Math.ceil(readingTime(body.content).minutes);
+      data.readingTime = bodyRt ?? Math.ceil(readingTime(body.content).minutes);
+    } else if (bodyRt !== undefined) {
+      data.readingTime = bodyRt;
     }
     if (body.publishedAt !== undefined) {
       data.publishedAt = body.publishedAt ? new Date(body.publishedAt) : null;
@@ -234,7 +261,7 @@ export async function updateArticle(req: Request, res: Response, next: NextFunct
       include: articleInclude,
     });
 
-    await syncTags(article.id, tagIds);
+    await syncTags(article.id, resolvedTags);
 
     const versionCount = await prisma.articleVersion.count({
       where: { articleId: article.id },

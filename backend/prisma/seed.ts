@@ -427,31 +427,71 @@ async function main() {
     data: { userId: student.id, courseId: course.id, progress: 33 },
   });
 
+  await prisma.event.createMany({
+    data: [
+      {
+        title: "Riyaziyyat olimpiadası hazırlığı",
+        slug: "riyaziyyat-olimpiadasi",
+        description: "Şagirdlər üçün pulsuz masterklass və sınaq imtahanı.",
+        location: "Bakı, Nəsimi rayonu",
+        startDate: new Date(Date.now() + 86400000 * 7),
+        isPublished: true,
+      },
+      {
+        title: "Müəllimlər üçün AI seminarı",
+        slug: "muellim-ai-seminari",
+        description: "Sinifdə süni intellektdən istifadə praktikaları.",
+        location: "Onlayn (Zoom)",
+        startDate: new Date(Date.now() + 86400000 * 14),
+        isPublished: true,
+      },
+      {
+        title: "Kitab festivalı — Təhsil günü",
+        slug: "kitab-festivali",
+        description: "Yerli müəlliflər və resurs kitabxanası tanıtımı.",
+        location: "Milli Kitabxana",
+        startDate: new Date(Date.now() + 86400000 * 21),
+        isPublished: true,
+      },
+    ],
+  });
+
   await prisma.setting.createMany({
     data: [
       {
         key: "general",
         value: JSON.stringify({
-          siteTitle: "Təhsil Portalı",
-          siteSubtitle: "EduBlog Azərbaycan",
+          siteTitle: "EduAz — Təhsil Dünyası",
+          siteEmail: "info@edu.az",
           locale: "az",
+          language: "az",
           timezone: "Asia/Baku",
+          address: "Bakı, Azərbaycan",
+          phone: "+994 12 000 00 00",
+          maintenanceMode: false,
         }),
       },
       {
         key: "theme",
         value: JSON.stringify({
-          primaryColor: "#2563eb",
-          logo: "/uploads/logo.png",
-          footerText: "© 2026 Təhsil Portalı",
+          primaryColor: "#0d9488",
+          secondaryColor: "#0f766e",
+          accentColor: "#f97316",
+          fontDisplay: "Fraunces",
+          headerStyle: "sticky",
+          footerStyle: "full",
+          darkModeDefault: "system",
+          cardRadius: "1rem",
+          animationLevel: "medium",
         }),
       },
       {
         key: "social",
         value: JSON.stringify({
-          facebook: "https://facebook.com/edublogaz",
-          instagram: "https://instagram.com/edublogaz",
-          youtube: "https://youtube.com/edublogaz",
+          facebook: "https://facebook.com/eduaz",
+          instagram: "https://instagram.com/eduaz",
+          youtube: "https://youtube.com/eduaz",
+          telegram: "https://t.me/eduaz",
         }),
       },
       {
