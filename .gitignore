@@ -42,10 +42,6 @@ Thumbs.db
 # Testing
 coverage/
 
-# PWA
-frontend/public/sw.js
-frontend/public/workbox-*.js
-
 # Misc
 .turbo
 .cache
