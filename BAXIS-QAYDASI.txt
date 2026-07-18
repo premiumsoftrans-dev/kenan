@@ -1,0 +1,124 @@
+====================================================
+  TədrisPlan — Platformanı açmaq və baxmaq qaydası
+====================================================
+
+Bu ZIP-də platformanın bütün kodları var.
+Aşağıdakı addımları sıra ilə edin.
+
+
+----------------------------------------
+1. Node.js quraşdırın (bir dəfəlik)
+----------------------------------------
+
+1) Brauzerdə bu səhifəni açın:
+   https://nodejs.org
+
+2) "LTS" düyməsini basın və faylı yükləyin.
+
+3) Yüklənən faylı açın və "Next / İrəli" düymələri ilə
+   quraşdırmanı bitirin.
+
+4) Kompüteri bağlayıb yenidən açın (tövsiyə olunur).
+
+
+----------------------------------------
+2. ZIP-i açın
+----------------------------------------
+
+1) TedrisPlan-ders-cedveli.zip faylını masaüstünə qoyun.
+
+2) Faylın üzərinə sağ klik edin.
+
+3) "Extract All..." / "Hamısını çıxart" seçin.
+
+4) Açılan qovluğu yadda saxlayın (məsələn Masaüstü).
+
+
+----------------------------------------
+3. Terminali açın
+----------------------------------------
+
+Windows-da:
+- Başlat menyusunda "cmd" və ya "PowerShell" yazın
+- Enter basın
+
+
+----------------------------------------
+4. Qovluğa keçin
+----------------------------------------
+
+Aşağıdakı əmri yazın (öz yolunuzu yazın) və Enter basın:
+
+  cd Desktop\TedrisPlan-ders-cedveli
+
+Əgər ZIP-i başqa yerə açıbsınızsa, o yolu yazın.
+
+
+----------------------------------------
+5. Paketləri quraşdırın
+----------------------------------------
+
+Bu əmri yazın və Enter basın:
+
+  npm install
+
+Bir az gözləyin (internet lazımdır).
+Bitəndə yenidən əmr sətiri görünəcək.
+
+
+----------------------------------------
+6. Platformanı işə salın
+----------------------------------------
+
+Bu əmri yazın və Enter basın:
+
+  npm run dev
+
+Ekranda belə bir sətir görünəcək:
+
+  Local: http://localhost:3000
+
+
+----------------------------------------
+7. Brauzerdə açın
+----------------------------------------
+
+Chrome, Edge və ya başqa brauzerdə bu ünvanı açın:
+
+  http://localhost:3000
+
+Platformanı görəcəksiniz:
+- İdarə paneli
+- Siniflər
+- Müəllimlər
+- Dərs cədvəli
+
+
+----------------------------------------
+8. Dayandırmaq
+----------------------------------------
+
+Terminaldə Ctrl + C basın.
+
+
+----------------------------------------
+Tez-tez rast gəlinən problemlər
+----------------------------------------
+
+• "npm is not recognized"
+  → Node.js düzgün quraşmayıb. Node.js-i yenidən quraşdırın
+    və kompüteri restart edin.
+
+• "Cannot find module"
+  → əvvəlcə "npm install" işlədin, sonra "npm run dev".
+
+• Port 3000 məşğuldur
+  → bu əmri işlədin:
+    npm run dev -- -p 3001
+  sonra brauzerdə açın:
+    http://localhost:3001
+
+
+====================================================
+Uğurlar!
+====================================================
